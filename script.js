@@ -27,3 +27,20 @@ document.querySelectorAll('.account-form').forEach(form => {
     status.focus();
   });
 });
+
+const menu = document.querySelector('.menu');
+const header = document.querySelector('.nav');
+function setMenu(open) {
+  header.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
